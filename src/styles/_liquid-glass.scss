@@ -1,0 +1,309 @@
+@use 'tokens' as *;
+
+// Optical Liquid Glass Mixins
+@mixin liquid-glass($bg: $lg-bg, $border: $lg-border) {
+  background: $bg;
+  backdrop-filter: $lg-blur;
+  -webkit-backdrop-filter: $lg-blur;
+  border: 1px solid $border;
+  box-shadow: $lg-specular, $shadow-card;
+}
+
+// =========================================================================
+// SEAMLESS FULL-BLEED CINEMA SCENES (Zero Visible Frame Edges)
+// =========================================================================
+.cinema-scene {
+  position: relative;
+  width: 100%;
+  min-height: 92vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: $bg-obsidian;
+  padding: clamp(5rem, 9vw, 8rem) 0;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      $bg-obsidian 0%,
+      rgba(4, 3, 6, 0.34) 13%,
+      rgba(4, 3, 6, 0.04) 30%,
+      rgba(4, 3, 6, 0.04) 72%,
+      rgba(4, 3, 6, 0.52) 88%,
+      $bg-obsidian 100%
+    );
+  }
+
+  &__media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 72% center;
+    }
+  }
+
+  &__veil {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(
+      95deg,
+      rgba(4, 3, 6, 0.92) 0%,
+      rgba(4, 3, 6, 0.65) 42%,
+      rgba(4, 3, 6, 0.16) 76%,
+      rgba(4, 3, 6, 0.04) 100%
+    );
+  }
+
+  &__content {
+    position: relative;
+    z-index: 6;
+    width: 100%;
+  }
+
+  &--hero {
+    min-height: 100svh;
+    padding-top: clamp(6.5rem, 12vh, 8.5rem);
+    padding-bottom: clamp(4.5rem, 8vh, 6.5rem);
+  }
+}
+
+.hero-webgl-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+
+  &.is-ready {
+    opacity: 1;
+  }
+
+  canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+}
+
+.hero-bottom-fade {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 160px;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(4, 3, 6, 0) 0%, $bg-obsidian 100%);
+}
+
+.home-hero-inner {
+  max-width: 680px;
+}
+
+.home-breath-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.44rem 1.05rem;
+  border-radius: $radius-pill;
+  @include liquid-glass(rgba(255, 255, 255, 0.055), rgba(242, 223, 180, 0.28));
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: $gold-champagne;
+  margin-bottom: 1.35rem;
+
+  i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: $gold-primary;
+    box-shadow: 0 0 12px $gold-primary;
+  }
+}
+
+.home-hero-lead {
+  max-width: 560px;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: rgba(246, 241, 231, 0.82);
+  margin-bottom: 1.9rem;
+}
+
+.home-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 2.1rem;
+}
+
+.glass-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.55rem;
+  border-radius: $radius-pill;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: $ink-ivory;
+  @include liquid-glass(rgba(255, 255, 255, 0.065), rgba(255, 255, 255, 0.18));
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.12);
+    border-color: $gold-border-strong;
+    box-shadow: $lg-specular, 0 12px 34px rgba(212, 175, 55, 0.24);
+  }
+
+  &--primary {
+    background: linear-gradient(135deg, rgba(242, 223, 180, 0.28), rgba(212, 175, 55, 0.22));
+    border-color: rgba(242, 223, 180, 0.62);
+    color: #fff8e6;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 12px 36px rgba(212, 175, 55, 0.26);
+
+    &:hover {
+      background: linear-gradient(135deg, rgba(242, 223, 180, 0.42), rgba(212, 175, 55, 0.34));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 16px 44px rgba(212, 175, 55, 0.42);
+    }
+  }
+}
+
+.home-metrics-pill {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  padding: 0.78rem 1.35rem;
+  border-radius: $radius-pill;
+  @include liquid-glass(rgba(8, 6, 13, 0.46), rgba(255, 255, 255, 0.12));
+  font-size: 0.8rem;
+
+  span {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4rem;
+
+    strong {
+      color: $gold-champagne;
+      font-weight: 700;
+    }
+
+    em {
+      font-style: normal;
+      color: $ink-muted;
+      font-size: 0.74rem;
+    }
+  }
+}
+
+.home-scroll-cue {
+  position: absolute;
+  bottom: 1.4rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 1rem;
+  border-radius: $radius-pill;
+  @include liquid-glass(rgba(8, 6, 13, 0.45), rgba(255, 255, 255, 0.12));
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: $gold-champagne;
+}
+
+// =========================================================================
+// 3-COLUMN 16:9 MACRO 3D CAMPAIGN TRIO (aeterna.website macro-card DNA)
+// =========================================================================
+.macro-trio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 2.2rem;
+
+  @media (max-width: $bp-lg) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.macro-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: $radius-md;
+  overflow: hidden;
+  @include liquid-glass(rgba(12, 9, 18, 0.42), rgba(255, 255, 255, 0.11));
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: $gold-border-strong;
+    box-shadow: $lg-specular, $shadow-gold, $shadow-card;
+
+    .macro-card__media img {
+      transform: scale(1.06);
+    }
+  }
+
+  &__media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(4, 3, 6, 0.02) 45%, rgba(8, 6, 13, 0.94) 100%);
+    }
+  }
+
+  &__body {
+    padding: 1.25rem 1.4rem 1.45rem;
+
+    span {
+      display: block;
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: $gold-champagne;
+      margin-bottom: 0.4rem;
+    }
+
+    h3 {
+      font-family: $font-display;
+      font-size: 1.65rem;
+      color: $ink-ivory;
+      margin-bottom: 0.4rem;
+    }
+
+    p {
+      font-size: 0.86rem;
+      color: $ink-muted;
+    }
+  }
+}

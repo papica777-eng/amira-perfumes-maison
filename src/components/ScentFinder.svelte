@@ -2,6 +2,7 @@
   import { PERFUMES, type Product, type ScentFamily, type ScentOccasion } from '../data/catalog';
   import { store } from '../stores/cart.svelte';
   import { UI } from '../data/i18n';
+  import { asset } from '../lib/paths';
 
   let mode = $state<'inspiration' | 'quiz'>('inspiration');
   let selectedSlug = $state<string>('amira-prive');
@@ -56,7 +57,16 @@
   ];
 </script>
 
-<section id="scent-finder" class="section">
+<section id="scent-finder" class="cinema-scene">
+  <div class="cinema-scene__media" aria-hidden="true">
+    <img
+      src={asset('/images/campaign/campaign-aoud-elixir-duo-3d.webp')}
+      alt=""
+      loading="lazy"
+      style="opacity: 0.34; object-position: center;"
+    />
+  </div>
+  <div class="cinema-scene__content">
   <div class="container">
     <span class="kicker">{t.finderKicker}</span>
     <h2 class="section-title">{t.finderTitle}</h2>
@@ -178,7 +188,7 @@
       <div class="match-showcase">
         <div class="match-visual">
           <img
-            src={activeResult.product.image}
+            src={asset(`/images/products-cutout/${activeResult.product.slug}.webp`)}
             alt={activeResult.product.alt}
             loading="lazy"
           />
@@ -276,5 +286,6 @@
         </div>
       </div>
     </div>
+  </div>
   </div>
 </section>

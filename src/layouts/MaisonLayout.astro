@@ -91,15 +91,6 @@ const jsonLd = {
       rel="stylesheet"
     />
 
-    <script is:inline>
-      (function () {
-        try {
-          var p = new URLSearchParams(window.location.search).get('mode');
-          var m = p === '2' || p === 'porcelain' ? 'porcelain' : p === '3' || p === 'bento' ? 'bento' : p === '1' || p === 'noir' ? 'noir' : localStorage.getItem('amira-maison-mode') || 'noir';
-          document.documentElement.dataset.siteMode = m;
-        } catch (e) {}
-      })();
-    </script>
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>
@@ -166,5 +157,17 @@ const jsonLd = {
 
     <CartDrawer client:load />
     <AmiraConcierge client:idle />
+
+    <script>
+      import Lenis from 'lenis';
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+        function raf(time: number) {
+          lenis.raf(time);
+          requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+      }
+    </script>
   </body>
 </html>

@@ -1,144 +1,213 @@
 ---
 import MaisonLayout from '../layouts/MaisonLayout.astro';
-import MaisonExperience from '../components/MaisonExperience.svelte';
+import AmiraHeroWebGLStage from '../components/AmiraHeroWebGLStage.svelte';
+import ScrollFlaconAlchemy from '../components/ScrollFlaconAlchemy.svelte';
 import ScentFinder from '../components/ScentFinder.svelte';
 import CatalogBoutique from '../components/CatalogBoutique.svelte';
 import { asset } from '../lib/paths';
 ---
 
 <MaisonLayout>
-  <!-- 3-EDITION SWITCHABLE LUXURY HERO + LIVE 3D PBR FLACON STUDIO -->
-  <MaisonExperience client:load />
+  <!-- =======================================================================
+       STAGE 1: 100svh FULL-BLEED WEBGL DEPTH PARALLAX + 22K GOLDEN SILK RIBBON
+       ======================================================================= -->
+  <section class="cinema-scene cinema-scene--hero" id="hero">
+    <div class="cinema-scene__media">
+      <img
+        src={asset('/images/campaign/hero-amira-prive-3d.webp')}
+        alt="AMIRA PRIVÉ Extrait de Parfum върху черен вулканичен обсидиан със златни шафранови нишки"
+        width="1600"
+        height="900"
+        fetchpriority="high"
+        loading="eager"
+      />
+    </div>
 
-  <!-- ATELIER SCENT FINDER -->
+    <AmiraHeroWebGLStage client:load />
+    <div class="hero-bottom-fade" aria-hidden="true"></div>
+
+    <div class="cinema-scene__content">
+      <div class="container">
+        <div class="home-hero-inner">
+          <span class="home-breath-pill">
+            <i aria-hidden="true"></i>
+            <span>MAISON AMIRA · ВАРНА · EXTRAIT DE PARFUM · ДО 50% МАСЛО</span>
+          </span>
+
+          <h1 class="hero-title">
+            Изкуството на чистия <span class="gold-text">Extrait de Parfum</span>
+          </h1>
+
+          <p class="home-hero-lead">
+            Скролнете в живото 3D Флакон Ателие. Нишови композиции с до <strong>50% ароматно масло</strong>
+            и френски алкохол — трайност 18–24 часа и присъствие, което остава.
+          </p>
+
+          <div class="home-cta-row">
+            <a href="#studio-3d" class="glass-cta glass-cta--primary">◈ Скролни към 3D Ателието ↓</a>
+            <a href="#scent-finder" class="glass-cta">✦ Atelier Scent Finder →</a>
+            <a href="#catalog" class="glass-cta">Колекция (23) →</a>
+          </div>
+
+          <div class="home-metrics-pill">
+            <span><strong>До 50%</strong> <em>Парфюмно масло</em></span>
+            <span><strong>18–24h</strong> <em>Трайност</em></span>
+            <span><strong>−20%</strong> <em>На 2-ри парфюм</em></span>
+            <span><strong>€80+</strong> <em>Безплатен Спиди</em></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <a href="#studio-3d" class="home-scroll-cue" aria-label="Скролни надолу към 3D Флакон Ателие">
+      <span>Скролни за Живо 3D Флакон Ателие (00s → 24h)</span>
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="6 9 12 15 18 9" />
+      </svg>
+    </a>
+  </section>
+
+  <!-- =======================================================================
+       STAGE 2: 360vh SCROLL-DRIVEN STICKY 3D PBR FLACON ALCHEMY
+       ======================================================================= -->
+  <ScrollFlaconAlchemy client:load />
+
+  <!-- =======================================================================
+       STAGE 3: SEAMLESS LIQUID-GLASS ATELIER SCENT FINDER
+       ======================================================================= -->
   <ScentFinder client:visible />
 
-  <!-- FULL 23-PRODUCT CUTOUT MAISON CATALOG -->
+  <!-- =======================================================================
+       STAGE 4: FRAMELESS LIQUID-GLASS GALLERY (23 REAL PRODUCTS)
+       ======================================================================= -->
   <CatalogBoutique client:load />
 
-  <!-- CRAFTSMANSHIP: WHY 50% EXTRAIT -->
-  <section id="extrait" class="section" style="border-top: 1px solid rgba(212, 175, 55, 0.12);">
+  <!-- =======================================================================
+       STAGE 5: 3-COLUMN 16:9 MACRO 3D CAMPAIGN TRIO
+       ======================================================================= -->
+  <section class="section" style="padding-top: 2rem;">
     <div class="container">
-      <span class="kicker">АЛХИМИЯ И КОНЦЕНТРАЦИЯ</span>
-      <h2 class="section-title">Защо Extrait de Parfum променя всичко</h2>
-      <p class="section-sub">
-        Докато масовите парфюми в моловете съдържат 8–15% масло и изветряват за 3–4 часа,
-        формулировките на AMIRA достигат до 50% парфюмна есенция.
-      </p>
+      <span class="kicker">3D CAMPAIGN ARCHIVE · 50% EXTRAIT</span>
+      <h2 class="section-title">Флагмани на Maison AMIRA</h2>
 
-      <div class="craft-grid">
-        <div class="craft-card">
-          <div class="pct">5–12%</div>
-          <h3>Eau de Toilette (EDT)</h3>
-          <p>Стандартен масов клас — свеж старт, но изчезва след 2 до 4 часа. Изисква многократно пръскане през деня.</p>
-        </div>
-        <div class="craft-card">
-          <div class="pct">15–20%</div>
-          <h3>Eau de Parfum (EDP)</h3>
-          <p>Класически дизайнерски стандарт с трайност 6–8 часа, но често на цена €150–€350 за флакон.</p>
-        </div>
-        <div class="craft-card highlight">
-          <div class="pct">45–50%</div>
-          <h3>AMIRA Extrait de Parfum</h3>
-          <p>
-            Ултраконцентрирано парфюмно масло с френски алкохол. 2 впръсквания са достатъчни за
-            <strong>18–24 часа присъствие</strong> върху кожата и дни върху дрехите.
-          </p>
-        </div>
+      <div class="macro-trio-grid">
+        <a href="#studio-3d" class="macro-card">
+          <div class="macro-card__media">
+            <img
+              src={asset('/images/campaign/campaign-caprise-porcelain-3d.webp')}
+              alt="CAPRISE Porcelain Extrait de Parfum 3D кампания"
+              loading="lazy"
+            />
+          </div>
+          <div class="macro-card__body">
+            <span>PORCELAIN EDITION · €60.00</span>
+            <h3>CAPRISE</h3>
+            <p>Вдъхновен от Nishane Hundred Silent Ways · Тубероза, бял жасмин и кремообразна ванилия.</p>
+          </div>
+        </a>
+
+        <a href="#studio-3d" class="macro-card">
+          <div class="macro-card__media">
+            <img
+              src={asset('/images/campaign/campaign-x-by-amira-3d.webp')}
+              alt="X BY AMIRA Collector Extrait de Parfum 3D кампания"
+              loading="lazy"
+            />
+          </div>
+          <div class="macro-card__body">
+            <span>COLLECTOR 50% · €75.00</span>
+            <h3>Nº X BY AMIRA</h3>
+            <p>Вдъхновен от Kilian Black Phantom · Тъмен ром, печено еспресо, черен шоколад и сандалово дърво.</p>
+          </div>
+        </a>
+
+        <a href="#catalog" class="macro-card">
+          <div class="macro-card__media">
+            <img
+              src={asset('/images/campaign/campaign-aoud-elixir-duo-3d.webp')}
+              alt="AOUD INTENSE и ELIXIR ROYAL 3D дуо кампания"
+              loading="lazy"
+            />
+          </div>
+          <div class="macro-card__body">
+            <span>ICONIC DUO · −20% НА 2-РИ</span>
+            <h3>AOUD &amp; ELIXIR ROYAL</h3>
+            <p>Creed Aventus &amp; Sospiro Erba Pura в ултраконцентриран Extrait с 18–24 ч. присъствие.</p>
+          </div>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- VARNA BOUTIQUE & 3D ARCHITECTURAL SHOWCASE -->
-  <section id="boutique" class="section">
-    <div class="container">
-      <div class="boutique-banner">
-        <div>
-          <span class="kicker">ФИЗИЧЕСКИ БУТИК И МЕЖДУНАРОДНИ ПАЗАРИ</span>
-          <h2 class="section-title">Посетете ни във Варна</h2>
-          <p class="section-sub">
-            Тествайте на живо всички 13 Extrait de Parfum композиции, ръчно летите соеви свещи и
-            линията за домашни любимци в нашия бутик в сърцето на Варна.
-          </p>
-          <div class="boutique-meta">
-            <div>
-              <span>Адрес</span>
-              <strong>гр. Варна, ТЦ „Ян Палах“</strong>
-            </div>
-            <div>
-              <span>Телефон</span>
-              <strong>+359 898 400 369</strong>
-            </div>
-            <div>
-              <span>Доставка</span>
-              <strong>24 ч. със Спиди / Еконт</strong>
-            </div>
-            <div>
-              <span>Гаранция</span>
-              <strong>14 дни право на връщане</strong>
-            </div>
-          </div>
-          <div style="margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.75rem;">
-            <a href={asset('/contact/')} class="btn btn-gold">Контакти и работно време</a>
-            <a href={asset('/shipping/')} class="btn btn-outline">Доставка BG · GR · RO · US</a>
-          </div>
-        </div>
+  <!-- =======================================================================
+       STAGE 6: FULL-BLEED 92vh VARNA BOUTIQUE CINEMA SCENE
+       ======================================================================= -->
+  <section id="boutique" class="cinema-scene">
+    <div class="cinema-scene__media">
+      <img
+        src={asset('/images/campaign/campaign-boutique-atelier-3d.webp')}
+        alt="Интериорна 3D концепция за бутик на MAISON AMIRA във Варна"
+        loading="lazy"
+      />
+    </div>
+    <div class="cinema-scene__veil" aria-hidden="true"></div>
 
-        <div style="border-radius: 16px; overflow: hidden; border: 1px solid rgba(212, 175, 55, 0.35);">
-          <img
-            src={asset('/images/campaign/campaign-boutique-atelier-3d.webp')}
-            alt="3D интериорна концепция за бутик на MAISON AMIRA"
-            loading="lazy"
-            style="width: 100%; height: 100%; object-fit: cover; min-height: 300px;"
-          />
+    <div class="cinema-scene__content">
+      <div class="container">
+        <div class="home-hero-inner">
+          <span class="kicker">ФИЗИЧЕСКИ БУТИК · BG · GR · RO · US</span>
+          <h2 class="section-title">Посетете ни във Варна</h2>
+          <p class="home-hero-lead" style="margin-top: 1rem;">
+            Тествайте на живо всички 13 Extrait de Parfum композиции, ръчно летите соеви свещи и
+            серията за домашни любимци в <strong>ТЦ „Ян Палах“, гр. Варна</strong>.
+          </p>
+          <div class="home-cta-row">
+            <a href={asset('/contact/')} class="glass-cta glass-cta--primary">ТЦ „Ян Палах“ · +359 898 400 369</a>
+            <a href={asset('/shipping/')} class="glass-cta">Доставка Спиди / Еконт →</a>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- TECHNICAL UPGRADE BLUEPRINT (auto-hidden when ?clean=1 is passed) -->
-  <section id="platform-blueprint" class="section" style="border-top: 1px solid rgba(212, 175, 55, 0.16);">
+  <section id="platform-blueprint" class="section">
     <div class="container">
       <span class="kicker">ТЕХНИЧЕСКИ ЪПГРЕЙД ЗА AMIRA PERFUMES</span>
       <h2 class="section-title">Какво печели брандът с тази платформа</h2>
       <p class="section-sub">
-        Директно сравнение между стандартния шаблон и тази бутикова 3-Edition 3D архитектура (може да се скрие с <code>?clean=1</code>).
+        Сравнение между стандартния шаблон и тази Liquid-Glass 3D WebGL архитектура (скрива се с <code>?clean=1</code>).
       </p>
 
-      <div class="upgrade-table-wrap">
+      <div class="upgrade-table-wrap" style="background: rgba(12,9,18,0.42); backdrop-filter: blur(26px); border-color: rgba(255,255,255,0.12);">
         <table class="upgrade-table">
           <thead>
             <tr>
               <th>Показател</th>
               <th>Настоящ магазин (Shopify Dawn)</th>
-              <th>Нова платформа (Maison AMIRA 3D)</th>
+              <th>Нова платформа (Maison AMIRA Liquid-Glass 3D)</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>Визуална идентичност</strong></td>
-              <td class="old">Безплатна базова тема Dawn + бели правоъгълни снимки</td>
-              <td class="new">3 превключваеми луксозни издания (Noir · Porcelain · Bento) + 5 3D кампании</td>
+              <td><strong>Визия и преживяване</strong></td>
+              <td class="old">Безплатен шаблон Dawn + бели правоъгълни снимки</td>
+              <td class="new">Full-bleed 8K WebGL Depth Parallax + 22K златни частици + Liquid Glass</td>
             </tr>
             <tr>
               <td><strong>3D Интерактивност</strong></td>
               <td class="old">Няма 3D визуализация</td>
-              <td class="new">Живо Three.js PBR 3D Флакон Студио (6 флакона, 360° + 3D пулверизатор със звук)</td>
+              <td class="new">Scroll-driven 360vh 3D PBR Флакон Ателие (6 флакона + 3D пулверизатор със звук)</td>
             </tr>
             <tr>
               <td><strong>Откриване на аромат</strong></td>
               <td class="old">Няма Scent Finder и AI консултант</td>
-              <td class="new">Atelier Scent Finder (13 вдъхновения + 4-стъпков тест) + AI Парфюмерист чат</td>
-            </tr>
-            <tr>
-              <td><strong>Количка и средна поръчка (AOV)</strong></td>
-              <td class="old">Базова количка без автоматичен upsell</td>
-              <td class="new">Автоматично −20% на 2-ри парфюм + €80 Спиди бар + интелигентен upsell</td>
+              <td class="new">Atelier Scent Finder (13 вдъхновения + 4-стъпков тест) + AI Парфюмерист</td>
             </tr>
             <tr>
               <td><strong>КЗП, SEO и Сигурност</strong></td>
-              <td class="old">404 на /policies/* · грешка в заглавието · 16/33 снимки без alt · липсващ DMARC</td>
-              <td class="new">0 грешки 404 · 100% alt тагове · пълен LocalBusiness JSON-LD · строги Security Headers</td>
+              <td class="old">404 на /policies/* · 16/33 снимки без alt · липсващ DMARC</td>
+              <td class="new">0 грешки 404 · 100% alt тагове · пълен LocalBusiness JSON-LD · Security Headers</td>
             </tr>
           </tbody>
         </table>

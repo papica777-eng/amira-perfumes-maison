@@ -1,0 +1,1 @@
+import{t as l}from"./attributes.DntkvJKn.js";import{ak as r,al as _,B as o,am as p,G as a,aa as n}from"./template.ceki5H9c.js";function g(s,t,u,i){var f=s[r];if(a||f!==t||_){var e=l(t);(!a||e!==n(s,"style"))&&(e==null?o(s,"style"):p(s,e)),s[r]=t}return i}export{g as s};

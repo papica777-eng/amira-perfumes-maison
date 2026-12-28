@@ -1,34 +1,38 @@
-// Haute-Parfumerie Design Tokens — MAISON AMIRA
-$bg-obsidian: #08070a;
-$bg-velvet: #100e14;
-$bg-card: #16131c;
-$bg-card-hover: #1d1925;
-$bg-glass: rgba(16, 14, 20, 0.78);
+// MAISON AMIRA — Liquid-Glass Obsidian Cinema Tokens (aeterna.website DNA)
+$bg-obsidian: #040306;
+$bg-velvet: #08060c;
+$bg-card: rgba(14, 11, 20, 0.34);
+
+// True Optical Liquid Glass Surfaces (NO opaque grey boxes!)
+$lg-bg: rgba(12, 9, 18, 0.38);
+$lg-bg-strong: rgba(8, 6, 13, 0.62);
+$lg-bg-subtle: rgba(255, 255, 255, 0.032);
+$lg-border: rgba(255, 255, 255, 0.13);
+$lg-border-gold: rgba(242, 223, 180, 0.38);
+$lg-specular: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+$lg-blur: blur(28px) saturate(185%);
 
 $gold-primary: #d4af37;
 $gold-champagne: #f2dfb4;
 $gold-deep: #9e7b1f;
-$gold-border: rgba(212, 175, 55, 0.22);
-$gold-border-strong: rgba(212, 175, 55, 0.52);
-$gold-glow: rgba(212, 175, 55, 0.14);
+$gold-border: rgba(212, 175, 55, 0.24);
+$gold-border-strong: rgba(242, 223, 180, 0.48);
+$gold-glow: rgba(212, 175, 55, 0.18);
 
-$ink-ivory: #f5efe6;
-$ink-muted: #a9a093;
-$ink-dim: #756e64;
-
-$ruby-accent: #c94a5a;
-$emerald-ok: #3fb984;
+$ink-ivory: #f6f1e7;
+$ink-muted: #b0a79b;
+$ink-dim: #797167;
 
 $font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
 $font-ui: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 
-$radius-sm: 8px;
-$radius-md: 14px;
-$radius-lg: 22px;
+$radius-sm: 10px;
+$radius-md: 16px;
+$radius-lg: 24px;
 $radius-pill: 999px;
 
-$shadow-card: 0 18px 48px rgba(0, 0, 0, 0.45);
-$shadow-gold: 0 0 36px rgba(212, 175, 55, 0.16);
+$shadow-card: 0 24px 64px rgba(0, 0, 0, 0.52);
+$shadow-gold: 0 0 42px rgba(212, 175, 55, 0.18);
 
 $bp-xl: 1200px;
 $bp-lg: 960px;

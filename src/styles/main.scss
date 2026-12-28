@@ -1,11 +1,10 @@
 @use 'tokens';
 @use 'base';
+@use 'liquid-glass';
 @use 'components/header';
-@use 'components/hero';
-@use 'components/studio3d';
+@use 'components/alchemy';
 @use 'components/scent-finder';
 @use 'components/catalog';
 @use 'components/cart';
 @use 'components/concierge';
-@use 'components/editions';
 @use 'components/maison-sections';
