@@ -1,0 +1,292 @@
+@use '../tokens' as *;
+
+.catalog-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 2rem 0 1.75rem;
+}
+
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+
+  button {
+    padding: 0.52rem 1rem;
+    border-radius: $radius-pill;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.03);
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: $ink-muted;
+    transition: all 0.2s ease;
+
+    &:hover {
+      border-color: $gold-border-strong;
+      color: $ink-ivory;
+    }
+
+    &.active {
+      background: linear-gradient(135deg, $gold-champagne, $gold-primary);
+      color: #09080a;
+      border-color: transparent;
+      font-weight: 700;
+    }
+  }
+}
+
+.catalog-search-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+
+  input {
+    flex: 1 1 280px;
+    padding: 0.78rem 1.15rem;
+    border-radius: $radius-pill;
+    border: 1px solid $gold-border;
+    background: $bg-card;
+    font-size: 0.88rem;
+    color: $ink-ivory;
+
+    &::placeholder {
+      color: $ink-dim;
+    }
+  }
+
+  select {
+    padding: 0.78rem 1.1rem;
+    border-radius: $radius-pill;
+    border: 1px solid $gold-border;
+    background: $bg-card;
+    font-size: 0.84rem;
+    color: $ink-ivory;
+  }
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.35rem;
+
+  @media (max-width: $bp-xl) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @media (max-width: $bp-lg) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: $bp-sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: $radius-md;
+  background: $bg-card;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: $gold-border-strong;
+    box-shadow: $shadow-card, $shadow-gold;
+
+    .card-img img {
+      transform: scale(1.05);
+    }
+  }
+}
+
+.card-img {
+  position: relative;
+  aspect-ratio: 4 / 4.2;
+  background: #100e14;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.55s ease;
+  }
+
+  .card-badge {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    padding: 0.26rem 0.65rem;
+    border-radius: $radius-pill;
+    background: rgba(8, 7, 10, 0.82);
+    border: 1px solid $gold-border-strong;
+    color: $gold-champagne;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .card-conc {
+    position: absolute;
+    bottom: 0.65rem;
+    right: 0.65rem;
+    padding: 0.22rem 0.55rem;
+    border-radius: $radius-sm;
+    background: rgba(8, 7, 10, 0.78);
+    color: $ink-muted;
+    font-size: 0.68rem;
+  }
+}
+
+.card-body {
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+
+  h3 {
+    font-family: $font-display;
+    font-size: 1.38rem;
+    font-weight: 600;
+    color: $ink-ivory;
+    line-height: 1.12;
+  }
+
+  .card-sub {
+    font-size: 0.78rem;
+    color: $gold-champagne;
+    margin-top: 0.28rem;
+    min-height: 2.2em;
+  }
+
+  .card-notes {
+    font-size: 0.74rem;
+    color: $ink-muted;
+    margin-top: 0.55rem;
+    line-height: 1.45;
+  }
+}
+
+.card-footer {
+  margin-top: auto;
+  padding-top: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+
+  .price-wrap {
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+
+    strong {
+      font-family: $font-display;
+      font-size: 1.55rem;
+      color: $gold-champagne;
+    }
+
+    del {
+      font-size: 0.82rem;
+      color: $ink-dim;
+    }
+  }
+
+  .card-btns {
+    display: flex;
+    gap: 0.4rem;
+  }
+
+  .icon-btn {
+    padding: 0.48rem 0.72rem;
+    border-radius: $radius-pill;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    font-size: 0.74rem;
+    color: $ink-ivory;
+
+    &:hover {
+      border-color: $gold-primary;
+      color: $gold-champagne;
+    }
+  }
+
+  .add-mini {
+    padding: 0.48rem 0.9rem;
+    border-radius: $radius-pill;
+    background: linear-gradient(135deg, $gold-champagne, $gold-primary);
+    color: #09080a;
+    font-size: 0.76rem;
+    font-weight: 700;
+
+    &:hover {
+      filter: brightness(1.06);
+    }
+  }
+}
+
+// Quick-View Modal
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  background: rgba(5, 4, 7, 0.82);
+  backdrop-filter: blur(10px);
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+}
+
+.modal-card {
+  width: min(860px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: $radius-lg;
+  background: $bg-velvet;
+  border: 1px solid $gold-border-strong;
+  box-shadow: $shadow-card, $shadow-gold;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  position: relative;
+
+  @media (max-width: $bp-md) {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 0.9rem;
+    right: 0.9rem;
+    z-index: 2;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(8, 7, 10, 0.82);
+    border: 1px solid $gold-border;
+    color: $gold-champagne;
+    font-size: 1.1rem;
+  }
+
+  .modal-media {
+    background: #0d0b11;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      min-height: 280px;
+    }
+  }
+
+  .modal-body {
+    padding: 1.75rem;
+  }
+}

@@ -1,0 +1,300 @@
+@use '../tokens' as *;
+
+// Edition Switcher in Header
+.edition-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.24rem;
+  border-radius: $radius-pill;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid $gold-border;
+
+  button {
+    padding: 0.32rem 0.68rem;
+    border-radius: $radius-pill;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: $ink-muted;
+    transition: all 0.2s ease;
+
+    &.active {
+      background: linear-gradient(135deg, $gold-champagne, $gold-primary);
+      color: #09080a;
+    }
+  }
+
+  @media (max-width: $bp-md) {
+    display: none;
+  }
+}
+
+// Campaign Cinema Hero (Noir Edition 01)
+.cinema-hero {
+  position: relative;
+  min-height: 82vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border-bottom: 1px solid $gold-border;
+}
+
+.cinema-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1.06);
+    transition: opacity 1.1s ease, transform 7s ease;
+
+    &.active {
+      opacity: 0.56;
+      transform: scale(1);
+    }
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      95deg,
+      rgba(8, 7, 10, 0.92) 0%,
+      rgba(8, 7, 10, 0.68) 48%,
+      rgba(8, 7, 10, 0.26) 100%
+    );
+  }
+}
+
+.cinema-content {
+  position: relative;
+  z-index: 2;
+  padding: 4.5rem 0;
+  max-width: 720px;
+}
+
+.cinema-dots {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+
+  button {
+    padding: 0.35rem 0.78rem;
+    border-radius: $radius-pill;
+    border: 1px solid $gold-border;
+    background: rgba(8, 7, 10, 0.65);
+    font-size: 0.72rem;
+    color: $ink-muted;
+
+    &.active {
+      border-color: $gold-primary;
+      color: $gold-champagne;
+      background: rgba(212, 175, 55, 0.16);
+    }
+  }
+}
+
+// Cutout bottle pedestal framing (ZERO harsh white boxes!)
+.card-img.is-cutout {
+  background:
+    radial-gradient(circle at 50% 45%, rgba(212, 175, 55, 0.14), rgba(16, 14, 20, 0.96) 72%);
+  padding: 1.1rem;
+
+  img {
+    object-fit: contain;
+    filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.65));
+  }
+}
+
+// =========================================================================
+// EDITION 02: PORCELAIN ATELIER EDITORIAL (GoranMinimalShell Parisian DNA)
+// =========================================================================
+html[data-site-mode='porcelain'] {
+  background-color: #f7f3ec;
+  color: #151218;
+
+  body {
+    background: #f7f3ec;
+    color: #151218;
+  }
+
+  .promo-ribbon {
+    background: #151218;
+    color: #f2dfb4;
+  }
+
+  .site-header {
+    background: rgba(247, 243, 236, 0.88);
+    border-bottom: 1px solid rgba(21, 18, 24, 0.1);
+  }
+
+  .nav-links a {
+    color: #4f4840;
+    &:hover { color: #151218; }
+  }
+
+  .brand-wordmark strong { color: #151218; }
+  .brand-wordmark span { color: #7a6f62; }
+  .lang-pill, .cart-trigger { color: #151218; border-color: rgba(21, 18, 24, 0.25); }
+  .edition-switcher { background: rgba(21, 18, 24, 0.06); border-color: rgba(21, 18, 24, 0.15); }
+  .edition-switcher button { color: #564f46; &.active { background: #151218; color: #f7f3ec; } }
+
+  .section-title { color: #151218; }
+  .section-sub { color: #5c544b; }
+  .kicker { color: #9c7921; }
+
+  .finder-shell,
+  .product-card,
+  .craft-card,
+  .upgrade-table-wrap {
+    background: #ffffff;
+    border-color: rgba(21, 18, 24, 0.12);
+    box-shadow: 0 12px 34px rgba(21, 18, 24, 0.06);
+  }
+
+  .product-card .card-img.is-cutout {
+    background: radial-gradient(circle at 50% 45%, #ffffff 0%, #f1ebe0 100%);
+    img { filter: drop-shadow(0 12px 18px rgba(21, 18, 24, 0.16)); }
+  }
+
+  .card-body h3, .match-details h3, .craft-card h3 { color: #151218; }
+  .card-sub, .match-inspired, .price-wrap strong, .price-tag { color: #9c7921; }
+  .card-notes, .match-desc, .craft-card p { color: #5c544b; }
+  .pyr-tier { background: #f8f4ec; border-color: rgba(156, 121, 33, 0.22); strong { color: #151218; } span { color: #9c7921; } }
+  .catalog-search-row input, .catalog-search-row select { background: #ffffff; color: #151218; border-color: rgba(21, 18, 24, 0.18); }
+  .filter-tabs button { color: #5c544b; border-color: rgba(21, 18, 24, 0.14); &.active { background: #151218; color: #f7f3ec; } }
+}
+
+.porcelain-hero {
+  position: relative;
+  min-height: 78vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 3rem;
+  padding: 4rem 0;
+
+  @media (max-width: $bp-lg) {
+    grid-template-columns: 1fr;
+  }
+
+  .porcelain-plate {
+    border-radius: $radius-lg;
+    overflow: hidden;
+    aspect-ratio: 16 / 11;
+    border: 1px solid rgba(156, 121, 33, 0.25);
+    box-shadow: 0 24px 60px rgba(21, 18, 24, 0.14);
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+}
+
+.lookbook-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-top: 1.5rem;
+
+  @media (max-width: $bp-lg) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  figure {
+    border-radius: $radius-md;
+    overflow: hidden;
+    border: 1px solid rgba(156, 121, 33, 0.24);
+    background: #ffffff;
+
+    img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    figcaption {
+      padding: 0.55rem 0.7rem;
+      font-size: 0.72rem;
+      color: #5c544b;
+    }
+  }
+}
+
+// =========================================================================
+// EDITION 03: BENTO MAISON LAB (BentoK67Shell Architectural Grid DNA)
+// =========================================================================
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.15rem;
+  padding: 2.5rem 0 1rem;
+}
+
+.bento-tile {
+  border-radius: $radius-lg;
+  background: $bg-card;
+  border: 1px solid $gold-border;
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+
+  &.span-8 { grid-column: span 8; }
+  &.span-6 { grid-column: span 6; }
+  &.span-4 { grid-column: span 4; }
+
+  @media (max-width: $bp-lg) {
+    &.span-8, &.span-6, &.span-4 { grid-column: span 12; }
+  }
+}
+
+.bento-diorama {
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+
+  img.diorama-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.52;
+  }
+
+  .diorama-overlay {
+    position: relative;
+    z-index: 2;
+  }
+}
+
+.lexicon-pills {
+  display: flex;
+  gap: 0.45rem;
+  margin: 0.85rem 0;
+
+  button {
+    padding: 0.35rem 0.75rem;
+    border-radius: $radius-pill;
+    border: 1px solid $gold-border;
+    font-size: 0.72rem;
+    color: $ink-muted;
+
+    &.active {
+      background: $gold-primary;
+      color: #09080a;
+      font-weight: 700;
+    }
+  }
+}

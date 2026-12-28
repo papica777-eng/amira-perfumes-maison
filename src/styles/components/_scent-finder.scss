@@ -1,0 +1,303 @@
+@use '../tokens' as *;
+
+.finder-shell {
+  margin-top: 2.2rem;
+  border-radius: $radius-lg;
+  background: linear-gradient(180deg, rgba(24, 20, 31, 0.94), rgba(13, 11, 17, 0.98));
+  border: 1px solid $gold-border-strong;
+  padding: 2rem;
+  box-shadow: $shadow-card, $shadow-gold;
+
+  @media (max-width: $bp-md) {
+    padding: 1.25rem;
+  }
+}
+
+.finder-modes {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.35rem;
+  border-radius: $radius-pill;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 1.75rem;
+
+  button {
+    padding: 0.62rem 1.25rem;
+    border-radius: $radius-pill;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: $ink-muted;
+    transition: all 0.2s ease;
+
+    &.active {
+      background: linear-gradient(135deg, $gold-champagne, $gold-primary);
+      color: #0b090d;
+    }
+  }
+}
+
+.inspiration-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 1.75rem;
+
+  button {
+    padding: 0.5rem 0.95rem;
+    border-radius: $radius-pill;
+    border: 1px solid rgba(212, 175, 55, 0.22);
+    background: rgba(255, 255, 255, 0.03);
+    font-size: 0.82rem;
+    color: $ink-ivory;
+    transition: all 0.2s ease;
+
+    &:hover {
+      border-color: $gold-primary;
+      color: $gold-champagne;
+    }
+
+    &.selected {
+      background: rgba(212, 175, 55, 0.2);
+      border-color: $gold-primary;
+      color: $gold-champagne;
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.22);
+    }
+  }
+}
+
+.quiz-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.75rem;
+
+  @media (max-width: $bp-md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.quiz-card {
+  padding: 1.1rem 1.2rem;
+  border-radius: $radius-md;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+
+  h4 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: $gold-champagne;
+    margin-bottom: 0.75rem;
+  }
+
+  .quiz-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+
+    button {
+      padding: 0.45rem 0.85rem;
+      border-radius: $radius-pill;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.8rem;
+      color: $ink-muted;
+      transition: all 0.2s ease;
+
+      &.active {
+        background: rgba(212, 175, 55, 0.2);
+        border-color: $gold-primary;
+        color: $gold-champagne;
+      }
+    }
+  }
+}
+
+.match-showcase {
+  display: grid;
+  grid-template-columns: 310px 1fr;
+  gap: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid $gold-border;
+  align-items: center;
+
+  @media (max-width: $bp-lg) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.match-visual {
+  position: relative;
+  border-radius: $radius-md;
+  overflow: hidden;
+  border: 1px solid $gold-border;
+  background: #100e14;
+  aspect-ratio: 4 / 4.4;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .match-score-pill {
+    position: absolute;
+    top: 0.85rem;
+    left: 0.85rem;
+    padding: 0.35rem 0.8rem;
+    border-radius: $radius-pill;
+    background: rgba(8, 7, 10, 0.86);
+    border: 1px solid $gold-primary;
+    color: $gold-champagne;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+}
+
+.match-details {
+  h3 {
+    font-family: $font-display;
+    font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+    font-weight: 600;
+    color: $ink-ivory;
+    line-height: 1.05;
+  }
+
+  .match-inspired {
+    color: $gold-champagne;
+    font-size: 0.92rem;
+    margin-top: 0.3rem;
+  }
+
+  .match-desc {
+    color: $ink-muted;
+    margin: 0.85rem 0 1.25rem;
+    font-size: 0.94rem;
+  }
+}
+
+.olfactory-pyramid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+
+  @media (max-width: $bp-sm) {
+    grid-template-columns: 1fr;
+  }
+
+  .pyr-tier {
+    padding: 0.85rem;
+    border-radius: $radius-sm;
+    background: rgba(212, 175, 55, 0.05);
+    border: 1px solid rgba(212, 175, 55, 0.18);
+
+    span {
+      display: block;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: $gold-champagne;
+      margin-bottom: 0.35rem;
+    }
+
+    strong {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: $ink-ivory;
+      line-height: 1.4;
+    }
+  }
+}
+
+.metrics-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1.4rem;
+
+  .metric-box {
+    font-size: 0.76rem;
+    color: $ink-muted;
+
+    strong {
+      display: block;
+      color: $ink-ivory;
+      font-size: 0.88rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .gold-bar {
+      height: 5px;
+      border-radius: $radius-pill;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+
+      i {
+        display: block;
+        height: 100%;
+        background: linear-gradient(90deg, $gold-deep, $gold-champagne);
+      }
+    }
+  }
+}
+
+.match-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+
+  .price-tag {
+    font-family: $font-display;
+    font-size: 2rem;
+    font-weight: 600;
+    color: $gold-champagne;
+  }
+}
+
+.runner-ups {
+  margin-top: 1.4rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+
+  @media (max-width: $bp-sm) {
+    grid-template-columns: 1fr;
+  }
+
+  .runner-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-radius: $radius-sm;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    text-align: left;
+
+    &:hover {
+      border-color: $gold-border-strong;
+    }
+
+    strong {
+      display: block;
+      font-size: 0.88rem;
+      color: $ink-ivory;
+    }
+
+    small {
+      color: $ink-muted;
+      font-size: 0.75rem;
+    }
+
+    span {
+      color: $gold-champagne;
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+  }
+}

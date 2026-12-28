@@ -1,0 +1,217 @@
+@use '../tokens' as *;
+
+.craft-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem;
+  margin-top: 2.2rem;
+
+  @media (max-width: $bp-lg) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.craft-card {
+  padding: 1.65rem;
+  border-radius: $radius-md;
+  background: $bg-card;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  &.highlight {
+    border-color: $gold-border-strong;
+    background: linear-gradient(165deg, rgba(34, 27, 17, 0.88), $bg-card);
+    box-shadow: $shadow-gold;
+  }
+
+  .pct {
+    font-family: $font-display;
+    font-size: 2.7rem;
+    font-weight: 600;
+    color: $gold-champagne;
+    line-height: 1;
+  }
+
+  h3 {
+    margin-top: 0.65rem;
+    font-family: $font-display;
+    font-size: 1.45rem;
+    color: $ink-ivory;
+  }
+
+  p {
+    margin-top: 0.55rem;
+    font-size: 0.88rem;
+    color: $ink-muted;
+  }
+}
+
+.boutique-banner {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 2rem;
+  padding: 2.4rem;
+  border-radius: $radius-lg;
+  background: linear-gradient(135deg, rgba(28, 22, 34, 0.95), rgba(14, 12, 18, 0.98));
+  border: 1px solid $gold-border-strong;
+
+  @media (max-width: $bp-lg) {
+    grid-template-columns: 1fr;
+    padding: 1.5rem;
+  }
+
+  .boutique-meta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+
+    @media (max-width: $bp-sm) {
+      grid-template-columns: 1fr;
+    }
+
+    div {
+      padding: 0.9rem 1rem;
+      border-radius: $radius-sm;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+
+      span {
+        display: block;
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: $gold-champagne;
+      }
+
+      strong {
+        font-size: 0.92rem;
+        color: $ink-ivory;
+      }
+    }
+  }
+}
+
+.upgrade-table-wrap {
+  margin-top: 2rem;
+  overflow-x: auto;
+  border-radius: $radius-md;
+  border: 1px solid $gold-border-strong;
+  background: $bg-card;
+}
+
+.upgrade-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+
+  th,
+  td {
+    padding: 1rem 1.2rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  th {
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: $gold-champagne;
+    background: rgba(212, 175, 55, 0.07);
+  }
+
+  td.old {
+    color: #d6969e;
+  }
+
+  td.new {
+    color: #9bf0c9;
+    font-weight: 600;
+  }
+}
+
+.site-footer {
+  border-top: 1px solid $gold-border;
+  background: #060508;
+  padding: 4rem 0 2.2rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+
+  @media (max-width: $bp-lg) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: $bp-sm) {
+    grid-template-columns: 1fr;
+  }
+
+  h4 {
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: $gold-champagne;
+    margin-bottom: 0.9rem;
+  }
+
+  ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+
+    a {
+      font-size: 0.86rem;
+      color: $ink-muted;
+
+      &:hover {
+        color: $gold-champagne;
+      }
+    }
+  }
+}
+
+.footer-bottom {
+  padding-top: 1.4rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.78rem;
+  color: $ink-dim;
+}
+
+.legal-article {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 3.5rem 0 5rem;
+
+  h1 {
+    font-family: $font-display;
+    font-size: clamp(2.1rem, 4vw, 3rem);
+    color: $gold-champagne;
+    margin-bottom: 1.25rem;
+  }
+
+  h2 {
+    font-family: $font-display;
+    font-size: 1.55rem;
+    color: $ink-ivory;
+    margin: 2rem 0 0.65rem;
+  }
+
+  p,
+  li {
+    color: $ink-muted;
+    margin-bottom: 0.75rem;
+    font-size: 0.95rem;
+  }
+
+  ul {
+    padding-left: 1.3rem;
+  }
+}
