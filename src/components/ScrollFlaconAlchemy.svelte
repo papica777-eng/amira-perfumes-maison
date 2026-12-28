@@ -12,9 +12,9 @@
 
   let trackEl = $state<HTMLElement | null>(null);
   let canvasEl = $state<HTMLCanvasElement | null>(null);
+  let barFillEl = $state<HTMLDivElement | null>(null);
 
   let activeFlaconIdx = $state(0);
-  let scrollProgress = $state(0);
   let activePhase = $state(0);
   let soundEngine = $state<AmiraSoundEngine | null>(null);
 
@@ -86,7 +86,7 @@
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.2;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
 
     const scene = new THREE.Scene();
     const pmrem = new THREE.PMREMGenerator(renderer);
@@ -112,8 +112,8 @@
     const pivot = new THREE.Group();
     scene.add(pivot);
 
-    // Orbiting liquid-gold aura micro-particles (1,200)
-    const AURA_COUNT = 1200;
+    // Orbiting liquid-gold aura micro-particles (360)
+    const AURA_COUNT = 360;
     const auraPos = new Float32Array(AURA_COUNT * 3);
     for (let i = 0; i < AURA_COUNT; i++) {
       const r = 1.55 + Math.random() * 2.4;
@@ -137,7 +137,7 @@
     pivot.add(auraPoints);
 
     // Volumetric 3D spray mist pool
-    const MIST_COUNT = 220;
+    const MIST_COUNT = 140;
     const mistPos = new Float32Array(MIST_COUNT * 3);
     const mistVel = new Float32Array(MIST_COUNT * 3);
     const mistGeo = new THREE.BufferGeometry();
@@ -200,13 +200,19 @@
     onResize();
     window.addEventListener('resize', onResize, { passive: true });
 
+    let rawProgress = 0;
     let smoothP = 0;
+    let lastPhase = 0;
     const onScroll = () => {
       const rect = track.getBoundingClientRect();
       const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
       const raw = Math.min(1, Math.max(0, -rect.top / scrollable));
-      scrollProgress = raw;
-      activePhase = raw < 0.28 ? 0 : raw < 0.58 ? 1 : raw < 0.84 ? 2 : 3;
+      rawProgress = raw;
+      const nextPhase = raw < 0.28 ? 0 : raw < 0.58 ? 1 : raw < 0.84 ? 2 : 3;
+      if (nextPhase !== lastPhase) {
+        lastPhase = nextPhase;
+        activePhase = nextPhase;
+      }
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -226,11 +232,14 @@
 
     const animate = () => {
       raf = requestAnimationFrame(animate);
-      if (!visible) return;
+      if (!visible || document.hidden || window.scrollY < window.innerHeight * 0.2) return;
       const dt = Math.min(clock.getDelta(), 0.05);
       const t = clock.getElapsedTime();
 
-      smoothP += (scrollProgress - smoothP) * 0.08;
+      smoothP += (rawProgress - smoothP) * 0.09;
+      if (barFillEl) {
+        barFillEl.style.transform = `scaleX(${smoothP.toFixed(4)})`;
+      }
 
       if (currentFlacon) {
         // Scroll-driven orbital rotation + subtle levitation
@@ -331,7 +340,7 @@
         </div>
       </div>
       <div class="hud-bar">
-        <div class="hud-bar-fill" style={`width: ${Math.round(scrollProgress * 100)}%`}></div>
+        <div class="hud-bar-fill" bind:this={barFillEl}></div>
       </div>
     </aside>
 

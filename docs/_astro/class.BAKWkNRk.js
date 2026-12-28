@@ -1,0 +1,1 @@
+import{a as h}from"./attributes.DntkvJKn.js";import{an as l,H as v,B as A,ao as H,G as C,J as S}from"./template.DrsvjOOp.js";function s(r,m,a,b,f,i){var u=r[l];if(C||u!==a||u===void 0||v){var t=h(a,b,i);(!C||t!==S(r,"class"))&&(t==null?A(r,"class"):r.className=t),r[l]=a}else if(i&&f!==i)for(var o in i){var g=!!i[o];(f==null||g!==!!f[o])&&H(r,o,g)}return i}export{s};

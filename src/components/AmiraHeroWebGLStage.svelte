@@ -1,9 +1,5 @@
 <script lang="ts">
   import * as THREE from 'three';
-  import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
-  import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
-  import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
-  import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
   import { asset } from '../lib/paths';
 
   const HERO_IMAGE = asset('/images/campaign/hero-amira-prive-3d.webp');
@@ -20,12 +16,13 @@
     let width = container.clientWidth || window.innerWidth;
     let height = container.clientHeight || window.innerHeight;
     const isMobile = window.matchMedia('(max-width: 768px)').matches;
-    let curDpr = isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+    let curDpr = isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 1.25);
 
     let renderer: THREE.WebGLRenderer;
     try {
       renderer = new THREE.WebGLRenderer({
         antialias: false,
+        alpha: false,
         powerPreference: 'high-performance',
       });
     } catch {
@@ -38,14 +35,9 @@
     renderer.autoClear = false;
     container.appendChild(renderer.domElement);
 
-    // Scene 1: 6-step Raymarched Depth-Map 3D Parallax + Warm Saffron/Gold Specular Pulse
+    // Lightweight single-pass Depth-Map Parallax background
     const bgScene = new THREE.Scene();
     const bgCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-    const bgTarget = new THREE.WebGLRenderTarget(
-      Math.max(1, Math.floor(width * curDpr)),
-      Math.max(1, Math.floor(height * curDpr)),
-      { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, type: THREE.HalfFloatType }
-    );
 
     const fallbackTex = new THREE.DataTexture(new Uint8Array([4, 3, 6, 255]), 1, 1);
     fallbackTex.needsUpdate = true;
@@ -58,7 +50,6 @@
       uAlignX: { value: isMobile ? 0.54 : 0.72 },
       uPointer: { value: new THREE.Vector2(0, 0) },
       uTime: { value: 0 },
-      uParallaxStrength: { value: new THREE.Vector2(0.022, 0.014) },
     };
 
     const bgMat = new THREE.ShaderMaterial({
@@ -80,7 +71,6 @@
         uniform float uAlignX;
         uniform vec2 uPointer;
         uniform float uTime;
-        uniform vec2 uParallaxStrength;
         varying vec2 vUv;
 
         vec2 coverUv(vec2 uv) {
@@ -95,28 +85,21 @@
 
         void main() {
           vec2 baseUv = coverUv(vUv);
-          vec2 breath = vec2(sin(uTime * 0.32) * 0.0026, cos(uTime * 0.24) * 0.002);
-          vec2 shift = uPointer * uParallaxStrength + breath;
+          vec2 breath = vec2(sin(uTime * 0.32) * 0.0022, cos(uTime * 0.24) * 0.0018);
+          vec2 shift = uPointer * vec2(0.018, 0.012) + breath;
 
           vec2 uv = baseUv;
-          for (int i = 0; i < 6; i++) {
+          for (int i = 0; i < 4; i++) {
             float d = texture2D(uDepth, clamp(uv, 0.002, 0.998)).r;
-            vec2 target = baseUv - shift * (d - 0.42);
-            uv = mix(uv, target, 0.55);
+            uv = mix(uv, baseUv - shift * (d - 0.42), 0.55);
           }
 
-          vec2 finalUv = clamp(uv, 0.002, 0.998);
-          vec3 col = texture2D(uImage, finalUv).rgb;
+          vec3 col = texture2D(uImage, clamp(uv, 0.002, 0.998)).rgb;
+          float warmMask = clamp((col.r - col.b) * 1.4, 0.0, 1.0) * smoothstep(0.30, 0.85, col.r);
+          col += vec3(1.0, 0.72, 0.24) * warmMask * (0.5 + 0.5 * sin(uTime * 1.5)) * 0.14;
 
-          // Subtle liquid-gold & saffron core shimmer
-          float warmMask = clamp((col.r - col.b) * 1.45, 0.0, 1.0) * smoothstep(0.30, 0.85, col.r);
-          float pulse = 0.5 + 0.5 * sin(uTime * 1.55);
-          col += vec3(1.0, 0.72, 0.24) * warmMask * pulse * 0.14;
-
-          // Optical left editorial contrast guard
           float leftGuard = smoothstep(0.56, 0.06, vUv.x);
           col *= (1.0 - leftGuard * 0.44);
-
           gl_FragColor = vec4(col, 1.0);
         }
       `,
@@ -127,13 +110,13 @@
 
     function buildAutoDepth(img: HTMLImageElement): THREE.Texture {
       const c = document.createElement('canvas');
-      const w = 512;
+      const w = 256;
       const h = Math.max(1, Math.round((img.height / Math.max(1, img.width)) * w));
       c.width = w;
       c.height = h;
       const ctx = c.getContext('2d');
       if (!ctx) return fallbackTex;
-      ctx.filter = 'blur(9px)';
+      ctx.filter = 'blur(6px)';
       ctx.drawImage(img, 0, 0, w, h);
       const imgData = ctx.getImageData(0, 0, w, h);
       const data = imgData.data;
@@ -168,14 +151,14 @@
       webglReady = true;
     });
 
-    // Scene 2: 22,000 Golden Silk-Ribbon Vapor Micro-Particles + 120 f/1.4 Bokeh Discs
+    // Lightweight 2,800 Golden Silk-Ribbon Points + 24 Soft Bokeh Discs (ZERO bloom pass!)
     const fxScene = new THREE.Scene();
-    const fxCamera = new THREE.PerspectiveCamera(40, width / Math.max(1, height), 0.5, 90);
+    const fxCamera = new THREE.PerspectiveCamera(40, width / Math.max(1, height), 0.5, 80);
     fxCamera.position.set(0, isMobile ? 1.45 : 1.85, isMobile ? 11.4 : 14.5);
     fxCamera.lookAt(0, -0.7, 0);
 
-    const particleCount = isMobile ? 11000 : 22000;
-    const bokehCount = isMobile ? 60 : 120;
+    const particleCount = isMobile ? 1200 : 2800;
+    const bokehCount = isMobile ? 12 : 24;
     const totalPoints = particleCount + bokehCount;
 
     const positions = new Float32Array(totalPoints * 3);
@@ -184,32 +167,27 @@
     const aSize = new Float32Array(totalPoints);
     const aIsBokeh = new Float32Array(totalPoints);
 
-    const ribbonBands = 7;
+    const ribbonBands = 6;
     for (let i = 0; i < particleCount; i++) {
       const band = i % ribbonBands;
-      const bandCenterZ = (band / (ribbonBands - 1) - 0.5) * 9.5;
-      const gaussianSpread = (Math.random() + Math.random() + Math.random() - 1.5) * 0.95;
-
-      positions[i * 3 + 0] = (Math.random() - 0.5) * 30.0;
-      positions[i * 3 + 1] = -1.35 + (Math.random() - 0.5) * 0.22;
-      positions[i * 3 + 2] = bandCenterZ + gaussianSpread;
-
+      const bandCenterZ = (band / (ribbonBands - 1) - 0.5) * 9.0;
+      positions[i * 3 + 0] = (Math.random() - 0.5) * 28.0;
+      positions[i * 3 + 1] = -1.35 + (Math.random() - 0.5) * 0.25;
+      positions[i * 3 + 2] = bandCenterZ + (Math.random() - 0.5) * 1.4;
       aSeed[i] = Math.random();
-      aRibbon[i] = band === 2 || band === 4 || Math.random() > 0.68 ? 1.0 : 0.0;
-      aSize[i] = 6.5 + Math.pow(Math.random(), 2.2) * 18.0;
+      aRibbon[i] = band === 2 || band === 4 || Math.random() > 0.65 ? 1.0 : 0.0;
+      aSize[i] = 6.0 + Math.pow(Math.random(), 2.0) * 14.0;
       aIsBokeh[i] = 0.0;
     }
 
     for (let j = 0; j < bokehCount; j++) {
       const idx = particleCount + j;
-      const foreground = Math.random() > 0.45;
-      positions[idx * 3 + 0] = (Math.random() - 0.5) * 26.0;
-      positions[idx * 3 + 1] = -2.4 + Math.random() * 4.4;
-      positions[idx * 3 + 2] = foreground ? 5.5 + Math.random() * 5.2 : -6.5 - Math.random() * 6.0;
-
+      positions[idx * 3 + 0] = (Math.random() - 0.5) * 24.0;
+      positions[idx * 3 + 1] = -2.2 + Math.random() * 4.2;
+      positions[idx * 3 + 2] = (Math.random() - 0.5) * 10.0;
       aSeed[idx] = Math.random();
-      aRibbon[idx] = Math.random() > 0.44 ? 1.0 : 0.0;
-      aSize[idx] = foreground ? 70.0 + Math.random() * 110.0 : 50.0 + Math.random() * 80.0;
+      aRibbon[idx] = Math.random() > 0.45 ? 1.0 : 0.0;
+      aSize[idx] = 36.0 + Math.random() * 48.0;
       aIsBokeh[idx] = 1.0;
     }
 
@@ -222,9 +200,6 @@
 
     const fxUniforms = {
       uTime: { value: 0 },
-      uMouse: { value: new THREE.Vector3(999, 0, 999) },
-      uMouseActive: { value: 0 },
-      uFocusDepth: { value: 14.2 },
       uPixelRatio: { value: curDpr },
     };
 
@@ -235,67 +210,41 @@
       blending: THREE.AdditiveBlending,
       vertexShader: /* glsl */ `
         uniform float uTime;
-        uniform vec3 uMouse;
-        uniform float uMouseActive;
-        uniform float uFocusDepth;
         uniform float uPixelRatio;
-
         attribute float aSeed;
         attribute float aRibbon;
         attribute float aSize;
         attribute float aIsBokeh;
-
         varying float vWarmth;
-        varying float vCoc;
         varying float vAlpha;
         varying float vIsBokeh;
 
-        float silkWave(vec3 p, float t) {
-          float w1 = sin(p.x * 0.34 - t * 0.52 + sin(p.z * 0.45 + t * 0.24) * 1.4) * 1.05;
-          float w2 = cos(p.z * 0.62 + p.x * 0.22 - t * 0.40) * 0.68;
-          float w3 = sin(p.x * 0.78 - p.z * 0.52 + t * 0.72) * 0.28;
-          return w1 + w2 + w3;
-        }
-
         void main() {
           vec3 pos = position;
-
           if (aIsBokeh < 0.5) {
-            pos.x = mod(pos.x + 15.0 + uTime * (0.26 + aSeed * 0.14), 30.0) - 15.0;
-            float yWave = silkWave(pos, uTime);
+            pos.x = mod(pos.x + 14.0 + uTime * (0.28 + aSeed * 0.14), 28.0) - 14.0;
+            float yWave = sin(pos.x * 0.34 - uTime * 0.52 + pos.z * 0.45) * 0.95
+                        + cos(pos.z * 0.62 - uTime * 0.4) * 0.52;
             pos.y += yWave;
-            pos.z += cos(pos.x * 0.3 + uTime * 0.38) * 0.35;
-
-            float dist = length(pos.xz - uMouse.xz);
-            float cursorLift = exp(-dist * dist * 0.12) * uMouseActive;
-            pos.y += cursorLift * 0.95;
-
-            float crest = smoothstep(-0.6, 1.45, yWave);
-            vWarmth = clamp(aRibbon * 0.76 + crest * 0.34 + cursorLift * 0.45, 0.0, 1.0);
-            float edgeFade = smoothstep(-15.0, -9.5, pos.x) * smoothstep(15.0, 10.5, pos.x);
-            vAlpha = (0.30 + crest * 0.68) * edgeFade;
+            float crest = smoothstep(-0.5, 1.35, yWave);
+            vWarmth = clamp(aRibbon * 0.75 + crest * 0.3, 0.0, 1.0);
+            float edgeFade = smoothstep(-14.0, -9.0, pos.x) * smoothstep(14.0, 9.5, pos.x);
+            vAlpha = (0.34 + crest * 0.62) * edgeFade;
           } else {
-            pos.y += sin(uTime * 0.35 + aSeed * 20.0) * 0.45;
-            pos.x += cos(uTime * 0.24 + aSeed * 15.0) * 0.55;
+            pos.y += sin(uTime * 0.35 + aSeed * 20.0) * 0.4;
             vWarmth = aRibbon;
-            vAlpha = 0.20 + 0.16 * sin(uTime * 0.85 + aSeed * 30.0);
+            vAlpha = 0.24 + 0.14 * sin(uTime * 0.85 + aSeed * 30.0);
           }
 
           vec4 mvPosition = viewMatrix * modelMatrix * vec4(pos, 1.0);
           float viewDepth = max(-mvPosition.z, 1.0);
-
-          float coc = clamp(abs(viewDepth - uFocusDepth) / 7.5, 0.0, 1.0);
-          vCoc = aIsBokeh > 0.5 ? max(coc, 0.85) : coc;
           vIsBokeh = aIsBokeh;
-
-          float sizeBoost = aIsBokeh > 0.5 ? 1.0 : (1.0 + coc * 2.1);
-          gl_PointSize = (aSize * sizeBoost * uPixelRatio) * (11.0 / viewDepth);
+          gl_PointSize = (aSize * uPixelRatio) * (10.5 / viewDepth);
           gl_Position = projectionMatrix * mvPosition;
         }
       `,
       fragmentShader: /* glsl */ `
         varying float vWarmth;
-        varying float vCoc;
         varying float vAlpha;
         varying float vIsBokeh;
 
@@ -304,118 +253,34 @@
           float d = length(uv) * 2.0;
           if (d > 1.0) discard;
 
-          // Haute-Parfumerie Palette: Smoked Amethyst -> Champagne Gold -> Molten Saffron
-          vec3 smokedBronze  = vec3(0.54, 0.36, 0.14);
-          vec3 champagneSilk = vec3(0.96, 0.87, 0.66);
-          vec3 moltenSaffron = vec3(0.95, 0.42, 0.12);
-          vec3 liquidGold    = vec3(0.98, 0.76, 0.28);
+          vec3 champagne = vec3(0.96, 0.87, 0.66);
+          vec3 liquidGold = vec3(0.98, 0.74, 0.26);
+          vec3 saffron = vec3(0.96, 0.45, 0.14);
+          vec3 col = mix(champagne, mix(liquidGold, saffron, vWarmth), 0.65);
 
-          vec3 coolCol = mix(smokedBronze, champagneSilk, smoothstep(0.0, 0.55, vWarmth));
-          vec3 warmCol = mix(moltenSaffron, liquidGold, smoothstep(0.55, 1.0, vWarmth));
-          vec3 baseCol = mix(coolCol, warmCol, smoothstep(0.38, 0.72, vWarmth));
-
-          float shape;
-          if (vIsBokeh > 0.5) {
-            float disc = smoothstep(1.0, 0.84, d);
-            float rim = smoothstep(0.52, 0.88, d) * 0.26;
-            shape = disc * (0.32 + rim);
-          } else {
-            float pinpoint = exp(-d * d * mix(20.0, 4.2, vCoc));
-            float softBokeh = smoothstep(1.0, 0.76, d) * 0.34 * vCoc;
-            shape = mix(pinpoint, pinpoint * 0.35 + softBokeh, vCoc);
-            baseCol += vec3(1.0, 0.96, 0.86) * pinpoint * (1.0 - vCoc) * 0.42;
-          }
-
-          float energyScale = vIsBokeh > 0.5 ? 0.48 : mix(0.95, 0.34, vCoc);
-          float alpha = shape * vAlpha * energyScale;
-          if (alpha < 0.004) discard;
-
-          gl_FragColor = vec4(baseCol * alpha, alpha);
+          float shape = vIsBokeh > 0.5
+            ? smoothstep(1.0, 0.25, d) * 0.38
+            : exp(-d * d * 7.5);
+          float alpha = shape * vAlpha * 0.85;
+          if (alpha < 0.005) discard;
+          gl_FragColor = vec4(col * alpha, alpha);
         }
       `,
     });
 
     fxScene.add(new THREE.Points(waveGeo, waveMat));
 
-    // HDR EffectComposer + UnrealBloomPass + ACES Optical Screen Composite
-    const composerTarget = new THREE.WebGLRenderTarget(
-      Math.max(1, Math.floor(width * curDpr)),
-      Math.max(1, Math.floor(height * curDpr)),
-      { type: THREE.HalfFloatType }
-    );
-    const composer = new EffectComposer(renderer, composerTarget);
-    composer.addPass(new RenderPass(fxScene, fxCamera));
-
-    const bloomPass = new UnrealBloomPass(new THREE.Vector2(width, height), 0.82, 0.52, 0.30);
-    composer.addPass(bloomPass);
-
-    const compositePass = new ShaderPass({
-      uniforms: {
-        tDiffuse: { value: null as THREE.Texture | null },
-        uBgTexture: { value: bgTarget.texture as THREE.Texture },
-        uTime: { value: 0 },
-      },
-      vertexShader: /* glsl */ `
-        varying vec2 vUv;
-        void main() {
-          vUv = uv;
-          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-        }
-      `,
-      fragmentShader: /* glsl */ `
-        uniform sampler2D tDiffuse;
-        uniform sampler2D uBgTexture;
-        uniform float uTime;
-        varying vec2 vUv;
-
-        vec3 aces(vec3 x) {
-          return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);
-        }
-
-        float hash12(vec2 p) {
-          vec3 p3 = fract(vec3(p.xyx) * 0.1031);
-          p3 += dot(p3, p3.yzx + 33.33);
-          return fract((p3.x + p3.y) * p3.z);
-        }
-
-        void main() {
-          vec3 bg = texture2D(uBgTexture, vUv).rgb;
-          vec3 fx = pow(aces(texture2D(tDiffuse, vUv).rgb * 1.06), vec3(1.0 / 2.2));
-          fx *= smoothstep(0.94, 0.42, vUv.y);
-          vec3 col = 1.0 - (1.0 - bg) * (1.0 - fx * 0.82);
-          float grain = (hash12(gl_FragCoord.xy + fract(uTime * 19.1) * 100.0) - 0.5) * 0.018;
-          gl_FragColor = vec4(clamp(col + grain, 0.0, 1.0), 1.0);
-        }
-      `,
-    });
-    composer.addPass(compositePass);
-
-    const raycaster = new THREE.Raycaster();
-    const pointerNDC = new THREE.Vector2();
     const targetPtr = new THREE.Vector2();
     const smoothPtr = new THREE.Vector2();
-    const targetWorld = new THREE.Vector3(999, -1.35, 999);
-    const wavePlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 1.35);
-    const hitVec = new THREE.Vector3();
-    let targetActive = 0;
 
     const onPointerMove = (e: PointerEvent) => {
       const r = stageEl.getBoundingClientRect();
-      const nx = ((e.clientX - r.left) / Math.max(1, r.width)) * 2 - 1;
-      const ny = -((e.clientY - r.top) / Math.max(1, r.height)) * 2 + 1;
-      targetPtr.set(nx, ny);
-      pointerNDC.set(nx, ny);
-      raycaster.setFromCamera(pointerNDC, fxCamera);
-      if (raycaster.ray.intersectPlane(wavePlane, hitVec)) {
-        targetWorld.copy(hitVec);
-        targetActive = 1.0;
-      }
+      targetPtr.set(
+        ((e.clientX - r.left) / Math.max(1, r.width)) * 2 - 1,
+        -((e.clientY - r.top) / Math.max(1, r.height)) * 2 + 1
+      );
     };
-
-    const onPointerLeave = () => {
-      targetPtr.set(0, 0);
-      targetActive = 0.0;
-    };
+    const onPointerLeave = () => targetPtr.set(0, 0);
 
     stageEl.addEventListener('pointermove', onPointerMove, { passive: true });
     stageEl.addEventListener('pointerleave', onPointerLeave, { passive: true });
@@ -433,17 +298,11 @@
       width = container.clientWidth || window.innerWidth;
       height = container.clientHeight || window.innerHeight;
       const nowMobile = window.innerWidth <= 768;
-      curDpr = nowMobile ? 1 : Math.min(window.devicePixelRatio || 1, 2);
-
+      curDpr = nowMobile ? 1 : Math.min(window.devicePixelRatio || 1, 1.25);
       fxCamera.aspect = width / Math.max(1, height);
-      fxCamera.position.z = nowMobile ? 11.4 : 14.5;
       fxCamera.updateProjectionMatrix();
-
       renderer.setPixelRatio(curDpr);
       renderer.setSize(width, height);
-      bgTarget.setSize(Math.max(1, Math.floor(width * curDpr)), Math.max(1, Math.floor(height * curDpr)));
-      composer.setSize(width, height);
-      bloomPass.resolution.set(width, height);
       bgUniforms.uResolution.value.set(width, height);
       bgUniforms.uAlignX.value = nowMobile ? 0.54 : 0.72;
       fxUniforms.uPixelRatio.value = curDpr;
@@ -455,23 +314,16 @@
 
     const loop = () => {
       raf = requestAnimationFrame(loop);
-      if (!visible) return;
+      if (!visible || document.hidden || window.scrollY > window.innerHeight * 0.92) return;
       const t = clock.getElapsedTime();
-
-      smoothPtr.lerp(targetPtr, 0.06);
+      smoothPtr.lerp(targetPtr, 0.07);
       bgUniforms.uPointer.value.copy(smoothPtr);
       bgUniforms.uTime.value = t;
-
       fxUniforms.uTime.value = t;
-      fxUniforms.uMouse.value.lerp(targetWorld, 0.08);
-      fxUniforms.uMouseActive.value += (targetActive - fxUniforms.uMouseActive.value) * 0.08;
-      compositePass.uniforms.uTime.value = t;
 
-      renderer.setRenderTarget(bgTarget);
       renderer.clear();
       renderer.render(bgScene, bgCamera);
-      renderer.setRenderTarget(null);
-      composer.render();
+      renderer.render(fxScene, fxCamera);
     };
     loop();
 
@@ -485,8 +337,6 @@
       bgMat.dispose();
       waveGeo.dispose();
       waveMat.dispose();
-      bgTarget.dispose();
-      composerTarget.dispose();
       loadedColorTex?.dispose();
       loadedDepthTex?.dispose();
       fallbackTex.dispose();
